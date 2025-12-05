@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <h1>About Our Project</h1>
+        <p>Learn about the technology behind fake job review detection</p>
+    </div>
+    
+    <div class="about-content">
+        <div class="about-section">
+            <h2>🎯 Project Overview</h2>
+            <p>Our Fake Job Review Detector uses advanced machine learning algorithms to analyze job reviews and identify potentially fraudulent or misleading content. This helps job seekers make more informed decisions about potential employers.</p>
+        </div>
+        
+        <div class="about-section">
+            <h2>🤖 Machine Learning Model</h2>
+            <div class="model-details">
+                <div class="model-card">
+                    <h3>Algorithm</h3>
+                    <p>Logistic Regression with TF-IDF vectorization</p>
+                </div>
+                <div class="model-card">
+                    <h3>Features</h3>
+                    <p>Text preprocessing, stopword removal, and feature extraction</p>
+                </div>
+                <div class="model-card">
+                    <h3>Training</h3>
+                    <p>Trained on curated dataset of genuine and fake job reviews</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2>📊 Dataset Information</h2>
+            <p>Our model is trained on a comprehensive dataset containing both genuine and fake job reviews. The dataset includes various types of reviews from different industries and company sizes, ensuring robust detection capabilities.</p>
+            
+            <div class="dataset-stats">
+                <div class="stat-card">
+                    <h3>Training Samples</h3>
+                    <p>1000+ reviews</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Accuracy</h3>
+                    <p>85%+</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Features</h3>
+                    <p>1000+ TF-IDF</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h4>Backend</h4>
+                    <p>Python, Flask, SQLite</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Machine Learning</h4>
+                    <p>Scikit-learn, NLTK, Pandas</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Frontend</h4>
+                    <p>HTML5, CSS3, JavaScript</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Deployment</h4>
+                    <p>Flask Development Server</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2>👥 Contributors</h2>
+            <div class="contributors">
+                <div class="contributor-card">
+                    <h4>AI Development Team</h4>
+                    <p>Machine Learning & Backend Development</p>
+                </div>
+                <div class="contributor-card">
+                    <h4>UI/UX Team</h4>
+                    <p>Frontend Design & User Experience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

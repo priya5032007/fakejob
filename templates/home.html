@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">Fake Job Review Detector</h1>
+            <p class="hero-subtitle">Detect fraudulent job reviews using advanced AI technology</p>
+            <p class="hero-description">Our machine learning model analyzes job reviews to identify potentially fake or misleading content, helping you make informed career decisions.</p>
+            <div class="hero-buttons">
+                {% if session.username %}
+                    <a href="{{ url_for('predict_page') }}" class="btn btn-primary">Start Analyzing</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Get Started</a>
+                    <a href="{{ url_for('about') }}" class="btn btn-secondary">Learn More</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card">
+                <div class="card-content">
+                    <h3>AI-Powered Detection</h3>
+                    <p>Advanced algorithms analyze text patterns to identify fake reviews</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Our Detector?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered</h3>
+                <p>Advanced machine learning algorithms trained on thousands of job reviews</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Analysis</h3>
+                <p>Get instant results with confidence scores in seconds</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>High Accuracy</h3>
+                <p>Proven accuracy in detecting fake and genuine job reviews</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

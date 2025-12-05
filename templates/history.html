@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="history-container">
+    <div class="history-header">
+        <h1>Prediction History</h1>
+        <p>Your recent job review analyses</p>
+    </div>
+    
+    <div class="history-content">
+        {% if predictions %}
+            {% for prediction in predictions %}
+            <div class="history-card">
+                <div class="history-item">
+                    <div class="review-preview">
+                        <h3>{{ prediction[0][:100] }}{% if prediction[0]|length > 100 %}...{% endif %}</h3>
+                    </div>
+                    <div class="prediction-result">
+                        <span class="result-badge {% if 'Fake' in prediction[1] %}fake{% else %}genuine{% endif %}">
+                            {{ prediction[1] }}
+                        </span>
+                        <span class="confidence">{{ prediction[2] }}% confidence</span>
+                    </div>
+                    <div class="timestamp">
+                        {{ prediction[3] }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-history">
+                <h3>No predictions yet</h3>
+                <p>Start analyzing job reviews to see your history here!</p>
+                <a href="{{ url_for('predict_page') }}" class="btn btn-primary">Analyze Reviews</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.history-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.history-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.history-header h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.history-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+}
+
+.history-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1rem;
+    align-items: center;
+}
+
+.review-preview h3 {
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.result-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.result-badge.fake {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.result-badge.genuine {
+    background: rgba(46, 213, 115, 0.2);
+    color: #2ed573;
+    border: 1px solid rgba(46, 213, 115, 0.3);
+}
+
+.confidence {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.timestamp {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+}
+
+.no-history {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.no-history h3 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.no-history p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .history-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 0.5rem;
+    }
+}
+</style>
+{% endblock %}

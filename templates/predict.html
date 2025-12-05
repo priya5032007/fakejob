@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="predict-container">
+    <div class="predict-card">
+        <div class="predict-header">
+            <h2>Analyze Job Review</h2>
+            <p>Paste a job review below to check if it's genuine or fake</p>
+        </div>
+        
+        <form id="predictForm" class="predict-form">
+            <div class="form-group">
+                <label for="reviewText">Job Review Text</label>
+                <textarea 
+                    id="reviewText" 
+                    name="review" 
+                    placeholder="Paste the job review here..."
+                    rows="8"
+                    required
+                ></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full" id="predictBtn">
+                <span class="btn-text">Analyze Review</span>
+                <div class="spinner" id="spinner" style="display: none;"></div>
+            </button>
+        </form>
+        
+        <div id="resultContainer" class="result-container" style="display: none;">
+            <div class="result-card">
+                <div class="result-header">
+                    <h3 id="resultTitle">Analysis Result</h3>
+                </div>
+                <div class="result-content">
+                    <div class="result-prediction" id="resultPrediction"></div>
+                    <div class="result-confidence">
+                        <span>Confidence Score: </span>
+                        <span id="confidenceScore"></span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('predictForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const reviewText = document.getElementById('reviewText').value;
+    const predictBtn = document.getElementById('predictBtn');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.querySelector('.btn-text');
+    const resultContainer = document.getElementById('resultContainer');
+    
+    // Show loading state
+    predictBtn.disabled = true;
+    spinner.style.display = 'inline-block';
+    btnText.textContent = 'Analyzing...';
+    resultContainer.style.display = 'none';
+    
+    try {
+        const response = await fetch('/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ review: reviewText })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            // Show result
+            document.getElementById('resultPrediction').textContent = result.prediction;
+            document.getElementById('confidenceScore').textContent = result.confidence + '%';
+            
+            const confidenceFill = document.getElementById('confidenceFill');
+            confidenceFill.style.width = result.confidence + '%';
+            
+            const resultCard = document.querySelector('.result-card');
+            if (result.is_fake) {
+                resultCard.className = 'result-card fake';
+                confidenceFill.style.backgroundColor = '#ff4757';
+            } else {
+                resultCard.className = 'result-card genuine';
+                confidenceFill.style.backgroundColor = '#2ed573';
+            }
+            
+            resultContainer.style.display = 'block';
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Error analyzing review. Please try again.');
+    } finally {
+        // Reset button state
+        predictBtn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.textContent = 'Analyze Review';
+    }
+});
+</script>
+{% endblock %}
